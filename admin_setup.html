@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>RentLocal Admin Setup</title>
+
+<style>
+
+body{
+font-family:Segoe UI;
+background:#f5f7fb;
+margin:0;
+}
+
+.header{
+padding:20px 40px;
+font-size:28px;
+font-weight:600;
+color:#2b6df3;
+}
+
+.progress{
+width:90%;
+margin:10px auto;
+height:6px;
+background:#e5e7eb;
+border-radius:10px;
+}
+
+.progress-bar{
+width:14%;
+height:6px;
+background:#1e40af;
+border-radius:10px;
+transition:0.4s;
+}
+
+.steps{
+display:flex;
+justify-content:space-between;
+width:90%;
+margin:30px auto;
+text-align:center;
+}
+
+.circle{
+width:40px;
+height:40px;
+border-radius:50%;
+background:#d1d5db;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:auto;
+}
+
+.active{
+background:#2b6df3;
+color:white;
+}
+
+.card{
+width:480px;
+margin:60px auto;
+background:white;
+padding:40px;
+border-radius:14px;
+box-shadow:0 6px 20px rgba(0,0,0,0.1);
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:8px;
+margin-bottom:18px;
+border:1px solid #ddd;
+border-radius:6px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:linear-gradient(90deg,#3b82f6,#1d4ed8);
+border:none;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+</style>
+
+<script>
+
+let step=1;
+
+function nextStep(){
+
+step++;
+
+let forms=document.getElementsByClassName("form-step");
+
+for(let i=0;i<forms.length;i++){
+forms[i].style.display="none";
+}
+
+document.getElementById("step"+step).style.display="block";
+
+updateProgress();
+
+}
+
+function updateProgress(){
+
+let progress=(step)*14;
+
+document.getElementById("progressBar").style.width=progress+"%";
+
+let circles=document.getElementsByClassName("circle");
+
+for(let i=0;i<step;i++){
+circles[i].classList.add("active");
+}
+
+}
+
+/* REGISTER */
+
+function registerUser(){
+
+let email=document.getElementById("remail").value;
+let password=document.getElementById("rpassword").value;
+
+if(email=="" || password==""){
+alert("Please fill all fields");
+return;
+}
+
+localStorage.setItem("adminEmail",email);
+localStorage.setItem("adminPassword",password);
+
+alert("Registration Successful");
+
+nextStep();
+
+}
+
+/* LOGIN */
+
+function loginUser(){
+
+let email=document.getElementById("lemail").value;
+let password=document.getElementById("lpassword").value;
+
+let savedEmail=localStorage.getItem("adminEmail");
+let savedPassword=localStorage.getItem("adminPassword");
+
+if(email===savedEmail && password===savedPassword){
+
+alert("Login Successful");
+
+nextStep();
+
+}
+else{
+
+alert("Invalid Email or Password");
+
+}
+
+}
+
+/* FINISH AND REDIRECT */
+
+function finishSetup(){
+
+alert("Admin Setup Completed!");
+
+window.location.href="dashboard.html";
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="header">🏠 RentLocal</div>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="steps">
+
+<div>
+<div class="circle active">1</div>
+<p>Register</p>
+</div>
+
+<div>
+<div class="circle">2</div>
+<p>Login</p>
+</div>
+
+<div>
+<div class="circle">3</div>
+<p>Verify</p>
+</div>
+
+<div>
+<div class="circle">4</div>
+<p>Details</p>
+</div>
+
+<div>
+<div class="circle">5</div>
+<p>Security</p>
+</div>
+
+<div>
+<div class="circle">6</div>
+<p>Confirm</p>
+</div>
+
+<div>
+<div class="circle">7</div>
+<p>Finish</p>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<!-- STEP 1 REGISTER -->
+
+<div id="step1" class="form-step">
+
+<h2>Admin Register</h2>
+
+<input type="text" placeholder="Full Name">
+
+<input type="email" id="remail" placeholder="Email">
+
+<input type="password" id="rpassword" placeholder="Password">
+
+<button onclick="registerUser()">Register</button>
+
+</div>
+
+
+<!-- STEP 2 LOGIN -->
+
+<div id="step2" class="form-step" style="display:none;">
+
+<h2>Admin Login</h2>
+
+<input type="email" id="lemail" placeholder="Email">
+
+<input type="password" id="lpassword" placeholder="Password">
+
+<button onclick="loginUser()">Login</button>
+
+</div>
+
+
+<!-- STEP 3 VERIFY -->
+
+<div id="step3" class="form-step" style="display:none;">
+
+<h2>Email Verification</h2>
+
+<p>Click verify to continue</p>
+
+<button onclick="nextStep()">Verify</button>
+
+</div>
+
+
+<!-- STEP 4 DETAILS -->
+
+<div id="step4" class="form-step" style="display:none;">
+
+<h2>Admin Details</h2>
+
+<input placeholder="Phone Number">
+
+<input placeholder="Address">
+
+<button onclick="nextStep()">Next</button>
+
+</div>
+
+
+<!-- STEP 5 SECURITY -->
+
+<div id="step5" class="form-step" style="display:none;">
+
+<h2>Security Setup</h2>
+
+<input placeholder="Security Question">
+
+<input placeholder="Answer">
+
+<button onclick="nextStep()">Next</button>
+
+</div>
+
+
+<!-- STEP 6 CONFIRM -->
+
+<div id="step6" class="form-step" style="display:none;">
+
+<h2>Confirm Details</h2>
+
+<p>Please confirm your information</p>
+
+<button onclick="nextStep()">Confirm</button>
+
+</div>
+
+
+<!-- STEP 7 FINISH -->
+
+<div id="step7" class="form-step" style="display:none;">
+
+<h2>Setup Complete 🎉</h2>
+
+<button onclick="finishSetup()">Go To Dashboard</button>
+
+</div>
+
+</div>
+
+</body>
+</html>

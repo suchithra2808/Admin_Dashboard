@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Settings</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:linear-gradient(135deg,#667eea,#764ba2);
+font-family:Arial;
+}
+
+.settings-card{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0px 6px 20px rgba(0,0,0,0.2);
+}
+
+h2{
+color:white;
+font-weight:bold;
+}
+
+.save-btn{
+background:#667eea;
+color:white;
+font-weight:bold;
+}
+
+.save-btn:hover{
+background:#5a67d8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+<h2 class="text-center mb-4">⚙ Admin Settings</h2>
+
+<div class="row justify-content-center">
+
+<div class="col-md-8">
+
+<div class="settings-card">
+
+<form>
+
+<!-- Admin Profile -->
+
+<h5 class="mb-3">Profile Settings</h5>
+
+<div class="mb-3">
+<label class="form-label">Admin Name</label>
+<input type="text" class="form-control" placeholder="Enter name">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Email Address</label>
+<input type="email" class="form-control" placeholder="Enter email">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Phone Number</label>
+<input type="text" class="form-control" placeholder="Enter phone">
+</div>
+
+<hr>
+
+<!-- Password -->
+
+<h5 class="mb-3">Change Password</h5>
+
+<div class="mb-3">
+<label class="form-label">Current Password</label>
+<input type="password" class="form-control">
+</div>
+
+<div class="mb-3">
+<label class="form-label">New Password</label>
+<input type="password" class="form-control">
+</div>
+
+<div class="mb-3">
+<label class="form-label">Confirm Password</label>
+<input type="password" class="form-control">
+</div>
+
+<hr>
+
+<!-- Notifications -->
+
+<h5 class="mb-3">Notifications</h5>
+
+<div class="form-check">
+<input class="form-check-input" type="checkbox">
+<label class="form-check-label">
+Email Notifications
+</label>
+</div>
+
+<div class="form-check">
+<input class="form-check-input" type="checkbox">
+<label class="form-check-label">
+SMS Notifications
+</label>
+</div>
+
+<hr>
+
+<!-- Theme -->
+
+<h5 class="mb-3">Theme</h5>
+
+<select class="form-select">
+<option>Light Mode</option>
+<option>Dark Mode</option>
+</select>
+
+<br>
+
+<button class="btn save-btn w-100">Save Settings</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
